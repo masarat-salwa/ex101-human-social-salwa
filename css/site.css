@@ -325,3 +325,15 @@ figure.fg figcaption{font-size:13px;opacity:.7;margin-top:8px;text-align:center}
 @keyframes marq{to{transform:translateX(50%)}}
 @media (prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto}}
 @media (max-width:640px){.mtrack img{height:130px}.lrow .lth{width:64px;height:44px}}
+/* v3: no image backgrounds behind content */
+.bgsticky,.hcard .bgi{display:none!important}
+#view:not([data-r="home"]):not([data-r="l"]) .hero .bgimg{display:none}
+#view:not([data-r="home"]):not([data-r="l"]) .hero{min-height:56vh}
+#view[data-r="home"] .hero .bgimg,#view[data-r="l"] .hero .bgimg{inset:96px auto 48px 3vw;width:42%;opacity:1;transform:none!important;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:rgba(255,255,255,.08);border:1px solid var(--hair);border-radius:18px}
+#view[data-r="home"] .hero::after,#view[data-r="l"] .hero::after{display:none}
+#view[data-r="home"] .hero .wrap,#view[data-r="l"] .hero .wrap{padding-left:calc(45% + 3vw);box-sizing:border-box}
+@media (max-width:900px){
+#view[data-r="home"] .hero,#view[data-r="l"] .hero{flex-direction:column;align-items:stretch;justify-content:flex-end;padding-top:84px}
+#view[data-r="home"] .hero .bgimg,#view[data-r="l"] .hero .bgimg{position:relative;inset:auto;width:auto;height:32vh;margin:0 16px 18px}
+#view[data-r="home"] .hero .wrap,#view[data-r="l"] .hero .wrap{padding-left:clamp(20px,6vw,80px)}
+}

@@ -184,7 +184,7 @@ R.checklist=function(id,items){return '<div class="glass rv form">'+items.map(fu
 /* ---------- التوجيه ---------- */
 var routes={"":home,home:home,u:unitPage,l:lessonPage,terms:terms,book:book,quiz:quiz,assess:function(a){return a?assessPage(a):assessHub()}};
 R.routes=routes;
-function render(){var hs=(location.hash||"").replace(/^#\/?/,"").split("/"),k=hs[0]||"",arg=hs[1];var f=routes[k]||home;var v=$("#view");R.icon=null;
+function render(){var hs=(location.hash||"").replace(/^#\/?/,"").split("/"),k=hs[0]||"",arg=hs[1];var f=routes[k]||home;var v=$("#view");R.icon=null;v.setAttribute("data-r",k||"home");
  var html;try{html=f(arg)}catch(e){console.error(e);html=home()}
  v.innerHTML=html;window.scrollTo(0,0);closeMenu();R.after();
  var t=$("h1",v);document.title=(t?t.textContent.replace(/\s+/g," ").trim()+" | ":"")+"الاستكشاف 1 الإنساني والاجتماعي | ثانوية سلوى";
