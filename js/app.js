@@ -88,7 +88,7 @@ function heroSec(o){return '<section class="sec dark hero" data-tick="'+esc(o.ti
 R.heroSec=heroSec;
 
 function home(){var I=D.intro,h="";
- h+=heroSec({label:'<b>EX 101</b> · السنة التأسيسية لنظام المسارات · 2026–2027',title:'الاستكشاف ١<br><em>الإنساني والاجتماعي</em>',sub:esc(I.p[0]),bg:F("P1_0"),contain:true,meta:'<a class="pill gold" href="#/u/1">ابدأ الرحلة</a><a class="pill" href="#/book/13">📖 صفحات الكتاب</a><a class="pill" href="#/terms">قاموس المصطلحات</a>'});
+ h+=heroSec({label:'<b>EX 101</b> · السنة التأسيسية لنظام المسارات · 2026–2027',title:'الاستكشاف ١ <br><em>الإنساني والاجتماعي</em>',sub:esc(I.p[0]),bg:F("P1_0"),contain:true,meta:'<a class="pill gold" href="#/u/1">ابدأ الرحلة</a><a class="pill" href="#/book/13">📖 صفحات الكتاب</a><a class="pill" href="#/terms">قاموس المصطلحات</a>'});
  h+='<section class="sec light wipe" data-tick="المقدمة"><div class="wrap narrow"><div class="lab rv">01 / <b>المقدمة</b> · ص13</div><p class="lead rv">'+esc(I.p[1])+'</p><p class="rv">'+esc(I.p[2])+'</p>'+imp("القاعدة التي بُني عليها هذا الكتاب",I.rule,14,"★")+'</div></section>';
  h+='<section class="sec dark wipe" data-tick="الأرقام"><div class="wrap"><div class="lab rv">02 / <b>رحلتك في أرقام</b></div><h2 class="h-big rv">كيف تسير رحلتك<br>في <em>هذا المقرر؟</em></h2><div class="stats rv"><div class="stat"><b data-count="5">5</b><span>وحدات تعلمية</span></div><div class="stat"><b data-count="'+D.lessons.length+'">'+D.lessons.length+'</b><span>درسًا</span></div><div class="stat"><b data-count="4">4</b><span>مجالات استكشافية</span></div><div class="stat"><b data-count="23">23</b><span>مصطلحًا في القاموس</span></div></div>'+
  '<div class="story"><div>'+I.fields.map(function(f,i){return '<div class="glass rv d'+(i%3+1)+'" style="margin-bottom:14px"><div class="num serif" style="color:var(--gold);font-size:30px">#'+(i+1)+'</div><h3 class="serif" style="margin:0;font-size:26px">'+esc(f[0])+'</h3><p style="margin:0">'+esc(f[1])+'</p></div>'}).join("")+'</div><div class="stick"><figure>'+'<img src="'+F("P15_67")+'" alt="المجالات الأربعة" data-zoom data-par="0.08"></figure></div></div></div></section>';
@@ -187,7 +187,7 @@ R.routes=routes;
 function render(){var hs=(location.hash||"").replace(/^#\/?/,"").split("/"),k=hs[0]||"",arg=hs[1];var f=routes[k]||home;var v=$("#view");R.icon=null;v.setAttribute("data-r",k||"home");
  var html;try{html=f(arg)}catch(e){console.error(e);html=home()}
  v.innerHTML=html;window.scrollTo(0,0);closeMenu();R.after();
- var t=$("h1",v);document.title=(t?t.textContent.replace(/\s+/g," ").trim()+" | ":"")+"الاستكشاف 1 الإنساني والاجتماعي | ثانوية سلوى";
+ var t=$("h1",v);var tt=t?t.textContent.replace(/\s+/g," ").trim():"";document.title=(tt&&tt.indexOf("الإنساني والاجتماعي")<0?tt+" | ":"")+"الاستكشاف 1: الإنساني والاجتماعي | ثانوية سلوى";
  $$(".menu a").forEach(function(a){a.classList.toggle("cur",a.getAttribute("href")=="#/"+k)})}
 R.render=render;
 
