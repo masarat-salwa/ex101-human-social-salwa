@@ -7,7 +7,7 @@ function strip(t){return String(t).replace(/^(أولًا|ثانيًا|ثالثً
 function defsOf(L){return L.b.filter(function(b){return b[0]=="d"})}
 function lines(n){var x="";for(var i=0;i<n;i++)x+='<div class="lines"></div>';return x}
 function head(title,sub,key){return '<div class="ws-head"><img src="'+A("assets/img/logo.png")+'" alt=""><div class="wt"><b>'+esc(title)+'</b><span>'+sub+'</span></div>'+(key?'<span class="ws-key">نسخة المعلم</span>':'')+'</div><div class="ws-fields"><span>الاسم: </span><span style="flex:.55">الصف: </span><span style="flex:.6">التاريخ: </span></div>'}
-var FOOT='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div>';
+var FOOT='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب · المديرة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div>';
 function ans(x,key,blank){return key?'<span class="ans">'+esc(x)+'</span>':(blank||"....................")}
 
 /* ---------- ورقة عمل الدرس ---------- */
@@ -90,14 +90,15 @@ document.addEventListener("DOMContentLoaded",function(){
  var nav=document.createElement("div");nav.className="bnav";nav.innerHTML='<button class="pill" data-d="-1" aria-label="القسم السابق">▲</button><button class="pill" data-d="1" aria-label="القسم التالي">▼</button><button class="pill gold" data-x aria-label="خروج">✕</button>';document.body.appendChild(nav);
  $$(".bnav [data-d]").forEach(function(x){x.onclick=function(){step(+x.dataset.d)}});$(".bnav [data-x]").onclick=function(){board(false)};
  document.addEventListener("keydown",function(e){if(!document.documentElement.classList.contains("board"))return;if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;if(e.key=="PageDown"||e.key==" "){e.preventDefault();step(1)}if(e.key=="PageUp"){e.preventDefault();step(-1)}});
- var m=$("#menu .mgrid");if(m)m.insertAdjacentHTML("beforeend",'<a href="#/ws"><i>✎</i>أوراق العمل</a><a href="#/mm/1"><i>✺</i>الخرائط الذهنية</a><a href="#/bank"><i>?</i>بنك الأسئلة</a>');
+ var m=$("#menu .mgrid");if(m)m.insertAdjacentHTML("beforeend",'<a href="#/mm/1"><i>✺</i>الخرائط الذهنية</a>');
 });
 
 /* ---------- ربط المسارات وروابط الصفحات ---------- */
 var r=R.routes,ol=r.l,ou=r.u,oh=r[""];
-r.ws=function(a,b){var hs=(location.hash||"").replace(/^#\/?/,"").split("/");return hs[1]?sheetPage(hs[1],hs[2]):wsHub()};
-r.mm=function(a){return a?mmPage(a):mmHub()};r.bank=bankPage;
-r.l=function(id){var h=ol(id),L=R.lesson(id);if(!L)return h;return h.replace('<div class="meta rv d3">','<div class="meta rv d3"><a class="pill" href="#/ws/l/'+L.id+'">✎ ورقة عمل</a><a class="pill" href="#/mm/'+L.u+'">✺ الخريطة الذهنية</a>')};
-r.u=function(n){var h=ou(n);if(!R.unit(n))return h;return h.replace('<div class="meta rv d3">','<div class="meta rv d3"><a class="pill" href="#/mm/'+n+'">✺ الخريطة الذهنية</a>'+(D.assess[n]?'<a class="pill" href="#/ws/u/'+n+'">✎ ورقة عمل الوحدة</a>':'')+'<a class="pill" href="#/bank">بنك الأسئلة</a>')};
-r[""]=r.home=function(){var h=oh();return h.replace('<a class="glass hcard rv d2" href="#/portfolio"','<a class="glass hcard rv d2" href="#/ws"><span class="k">أوراق</span><h3>أوراق العمل</h3><p>ورقة لكل درس ووحدة مع نسخة المعلم</p></a><a class="glass hcard rv d3" href="#/mm/1"><span class="k">خرائط</span><h3>الخرائط الذهنية</h3><p>خريطة لكل وحدة من عناوين الكتاب</p></a><a class="glass hcard rv d1" href="#/bank"><span class="k">بنك</span><h3>بنك الأسئلة</h3><p>كل الأسئلة مع التصفية والطباعة</p></a><a class="glass hcard rv d2" href="#/portfolio"')};
+
+r.mm=function(a){return a?mmPage(a):mmHub()};
+r.l=function(id){var h=ol(id),L=R.lesson(id);if(!L)return h;return h.replace('<div class="meta rv d3">','<div class="meta rv d3"><a class="pill" href="#/mm/'+L.u+'">✺ الخريطة الذهنية</a>')};
+r.u=function(n){var h=ou(n);if(!R.unit(n))return h;return h.replace('<div class="meta rv d3">','<div class="meta rv d3"><a class="pill" href="#/mm/'+n+'">✺ الخريطة الذهنية</a>'+'')};
+r[""]=r.home=function(){var h=oh();return h.replace('<a class="glass hcard rv d2" href="#/portfolio"','<a class="glass hcard rv d3" href="#/mm/1"><span class="k">خرائط</span><h3>الخرائط الذهنية</h3><p>خريطة لكل وحدة من عناوين الكتاب</p></a><a class="glass hcard rv d2" href="#/portfolio"')};
+r.ws=r.bank=r.quiz=function(){return r[""]()};
 })();
