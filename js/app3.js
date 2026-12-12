@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded",function(){
  var nav=document.createElement("div");nav.className="bnav";nav.innerHTML='<button class="pill" data-d="-1" aria-label="القسم السابق">▲</button><button class="pill" data-d="1" aria-label="القسم التالي">▼</button><button class="pill gold" data-x aria-label="خروج">✕</button>';document.body.appendChild(nav);
  $$(".bnav [data-d]").forEach(function(x){x.onclick=function(){step(+x.dataset.d)}});$(".bnav [data-x]").onclick=function(){board(false)};
  document.addEventListener("keydown",function(e){if(!document.documentElement.classList.contains("board"))return;if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;if(e.key=="PageDown"||e.key==" "){e.preventDefault();step(1)}if(e.key=="PageUp"){e.preventDefault();step(-1)}});
- var m=$("#menu .mgrid");if(m)m.insertAdjacentHTML("beforeend",'<a href="#/mm/1"><i>✺</i>الخرائط الذهنية</a>');
+ var m=$("#menu .mgrid");if(m)m.insertAdjacentHTML("beforeend",'<a href="#/mm/1"><i>✺</i>الخرائط الذهنية</a>'+(m.querySelector('a[href="#/ws"]')?'':'<a href="#/ws"><i>✎</i>أوراق العمل</a>')+(m.querySelector('a[href="#/bank"]')?'':'<a href="#/bank"><i>☰</i>بنك الأسئلة</a>')+(m.querySelector('a[href="#/quiz"]')?'':'<a href="#/quiz"><i>✔</i>اختبار سريع</a>'));
 });
 
 /* ---------- ربط المسارات وروابط الصفحات ---------- */
@@ -100,5 +100,6 @@ r.mm=function(a){return a?mmPage(a):mmHub()};
 r.l=function(id){var h=ol(id),L=R.lesson(id);if(!L)return h;return h.replace('<div class="meta rv d3">','<div class="meta rv d3"><a class="pill" href="#/mm/'+L.u+'">✺ الخريطة الذهنية</a>')};
 r.u=function(n){var h=ou(n);if(!R.unit(n))return h;return h.replace('<div class="meta rv d3">','<div class="meta rv d3"><a class="pill" href="#/mm/'+n+'">✺ الخريطة الذهنية</a>'+'')};
 r[""]=r.home=function(){var h=oh();return h.replace('<a class="glass hcard rv d2" href="#/portfolio"','<a class="glass hcard rv d3" href="#/mm/1"><span class="k">خرائط</span><h3>الخرائط الذهنية</h3><p>خريطة لكل وحدة من عناوين الكتاب</p></a><a class="glass hcard rv d2" href="#/portfolio"')};
-r.ws=r.bank=r.quiz=function(){return r[""]()};
+r.ws=function(a){var hs=(location.hash||"").replace(/^#\/?/,"").split("/");return (a=="l"||a=="u")&&hs[2]?sheetPage(a,hs[2]):wsHub()};
+r.bank=function(){return bankPage()};
 })();
