@@ -7,7 +7,7 @@ function strip(t){return String(t).replace(/^(أولًا|ثانيًا|ثالثً
 function defsOf(L){return L.b.filter(function(b){return b[0]=="d"})}
 function lines(n){var x="";for(var i=0;i<n;i++)x+='<div class="lines"></div>';return x}
 function head(title,sub,key){return '<div class="ws-head"><img src="'+A("assets/img/logo.png")+'" alt=""><div class="wt"><b>'+esc(title)+'</b><span>'+sub+'</span></div>'+(key?'<span class="ws-key">نسخة المعلم</span>':'')+'</div><div class="ws-fields"><span>الاسم: </span><span style="flex:.55">الصف: </span><span style="flex:.6">التاريخ: </span></div>'}
-var FOOT='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب · المديرة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div>';
+var FOOT='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب · المديرة: أ. شريفة الصقر · المديرات المساعدات: أ. إيمان عبدالوهاب جاسم عبدالله / أ. معالي عواد حربي الحيص</span><span class="credit-supervision" hidden></span></div>';
 function ans(x,key,blank){return key?'<span class="ans">'+esc(x)+'</span>':(blank||"....................")}
 
 /* ---------- ورقة عمل الدرس ---------- */
